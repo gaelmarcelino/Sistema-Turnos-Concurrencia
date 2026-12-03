@@ -1,0 +1,18 @@
+Problemas de concurrencia
+
+condición de carrera: Es cuando dos hilos cambian los mismos datos a la vez y pueden causar errores
+inconsistencia de memoria: Es cuando un hilo no ve los cambios de otro
+interbloqueo (deadlock): Es cuando dos hilos se quedan esperando entre ellos y no pueden continuar
+inanición (starvation): Es cuando un hilo espera mucho porque otros trabajan antes
+bloqueo activo (livelock): Es cuando los hilos siguen haciendo cosas, pero no avanzan
+espera activa (busy waiting): Es cuando un hilo comprueba todo el rato si puede continuar
+
+Mecanismos de sincronizacion
+
+synchronized: Sirve para que solo un hilo a la vez pueda cambiar los datos del mostrador
+wait()/notifyAll(): wait() hace esperar a las ventanillas y notifyAll() las avisa cuando hay turnos o terminan los emisores. Uso while para comprobar si pueden continuar
+Semaphore: Controla cuántos hilos pueden acceder a la vez 
+Lock: Sirve para bloquear una parte del código mientras un hilo la usa
+Elección: Uso synchronized, wait() y notifyAll() porque son sencillos y evitan problemas con los turnos
+join(): Lo uso en Principal para esperar a que todos los hilos terminen antes de mostrar el resultado
+Para la comprobacion final compruebo que todos los turnos estén atendidos, que no haya repetidos y que no quede ninguno pendiente
